@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💖 Gituuu Battle Mode 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  html,body{height:100%;margin:0;font-family:Poppins,system-ui,Arial;background:radial-gradient(circle at 10% 10%, #0f0c29, #302b63 40%, #24243e 100%);color:#fff;display:flex;align-items:center;justify-content:center}
+  .card{width:92%;max-width:520px;padding:28px;border-radius:18px;background:rgba(255,255,255,0.03);box-shadow:0 8px 40px rgba(0,0,0,0.5);text-align:center}
+  h1{margin:0 0 10px;font-size:28px;color:#00ffff;text-shadow:0 0 14px #00ffff}
+  #score{font-size:28px;color:#00ffff;margin:18px 0}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;border:none;background:linear-gradient(90deg,#00ffff,#ff00cc);color:#111;font-weight:600;cursor:pointer;margin:8px;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+  .small{background:transparent;color:#ddd;border:1px solid rgba(255,255,255,0.06)}
+  footer{margin-top:12px;font-size:12px;color:#aaa}
+  audio{display:none}
+</style>
+</head>
+<body>
+  <!-- 🎵 background music autoplay loop -->
+  <audio id="bgm" autoplay loop>
+    <source src="https://dl.dropboxusercontent.com/s/3zzcoc7bmuwk1tr/Otilia%20-%20Bilionera.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="card">
+    <h1>🖤 Gituuu Battle Mode 🖤</h1>
+
+    <div id="score">Score: <span id="sval">0</span></div>
+
+    <button class="btn" onclick="playRound()">🎮 Play Round</button>
+    <button class="btn small" onclick="resetScore()">♻ Reset</button>
+    <br/>
+
+    <button class="btn" onclick="saveAndShare()">💾 Save & Share to @Gituuubot</button>
+    <button class="btn small" onclick="openLeaderboard()">🏆 View Leaderboard</button>
+
+    <footer>Tap Play to get points. Use Save & Share to record your score to the bot.</footer>
+  </div>
+
+<script>
+  let score = 0;
+  function playRound(){
+    score += Math.floor(Math.random()*15)+1;
+    document.getElementById('sval').innerText = score;
+  }
+  function resetScore(){
+    score = 0;
+    document.getElementById('sval').innerText = score;
+  }
+
+  function saveAndShare(){
+    const payload = 'score_' + score;
+    const telegramDeep = 'https://t.me/Gituuubot?start=' + encodeURIComponent(payload);
+    window.open(telegramDeep, '_blank');
+    if(navigator.share){
+      navigator.share({
+        title: 'Gituuu Battle Mode score',
+        text: `I scored ${score} points in Gituuu Battle Mode!`,
+        url: telegramDeep
+      }).catch(()=>{});
+    }
+  }
+
+  function openLeaderboard(){
+    const link = 'https://t.me/Gituuubot';
+    window.open(link, '_blank');
+    alert('Open @Gituuubot and send /leaderboard to view top scores.');
+  }
+</script>
+</body>
+</html>
